@@ -3,7 +3,9 @@
 The public website, served by GitHub Pages from the public repo
 [birdsongapps/citylore-site](https://github.com/birdsongapps/citylore-site) at https://citylore.app.
 
-- `index.html`: the landing page (no cookies, nothing loaded from other sites).
+- `index.html` + `home.css`: the home page (DECISIONS 110), with its own `fonts/` (OFL, licences beside them)
+  and `images/`: no cookies, no script, nothing loaded from other sites. The Android beta button waits in a
+  comment in `index.html` until Google has approved open testing.
 - `privacy/index.html`: the privacy policy for the apps, the web editor and this site (English and German).
   App Store Connect (TestFlight) and Google Play link to https://citylore.app/privacy/.
 - `oauth/client-metadata.json` is added at publish time from `apps/mobile/oauth/client-metadata.json`

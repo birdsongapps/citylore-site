@@ -1,0 +1,832 @@
+/* citylore.app's home page (#45, DECISIONS 110), in the Lore Drop look (docs/DESIGN.md): the same
+   colours and fonts as the apps (apps/web/src/theme.css). The fonts are served from this site, which
+   loads nothing from other sites. Motion: a short intro once (the headline rises, the phones fan out,
+   LORE UNLOCKED lands on the stop), then a few quiet loops; only for people who haven't asked their
+   device for less motion. */
+
+@font-face {
+  font-family: "Bricolage Grotesque Variable";
+  font-style: normal;
+  font-display: swap;
+  font-weight: 200 800;
+  src: url(/fonts/bricolage-grotesque-latin-wght-normal.woff2) format("woff2-variations");
+  unicode-range:
+    U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "Bricolage Grotesque Variable";
+  font-style: normal;
+  font-display: swap;
+  font-weight: 200 800;
+  src: url(/fonts/bricolage-grotesque-latin-ext-wght-normal.woff2) format("woff2-variations");
+  unicode-range:
+    U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: "Inter Variable";
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100 900;
+  src: url(/fonts/inter-latin-wght-normal.woff2) format("woff2-variations");
+  unicode-range:
+    U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "Inter Variable";
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100 900;
+  src: url(/fonts/inter-latin-ext-wght-normal.woff2) format("woff2-variations");
+  unicode-range:
+    U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+:root {
+  color-scheme: dark light;
+  --bg: #0f0f13;
+  --surface: #1a1a21;
+  --surface-2: #1e1e26;
+  --line: #34343f;
+  --track: #2e2e38;
+  --text: #f5f3ef;
+  --text-2: #d9d7e0;
+  --muted: #a9a7b3;
+  --faint: #8e8c98;
+  --lore: #9d8cff;
+  --on-lore: #0f0f13;
+  --now: #ff8a3d;
+  --on-now: #0f0f13;
+  --now-outline: #ff8a3d;
+  --now-text: #ff8a3d;
+  --on-text: #0f0f13;
+  --font-display: "Bricolage Grotesque Variable", system-ui, sans-serif;
+  --font-body: "Inter Variable", system-ui, sans-serif;
+}
+@media (prefers-color-scheme: light) {
+  :root {
+    --bg: #f5f3ef;
+    --surface: #ffffff;
+    --surface-2: #ece9e3;
+    --line: #d6d3cc;
+    --track: #e3e0d8;
+    --text: #0f0f13;
+    --text-2: #2b2a31;
+    --muted: #55535e;
+    --faint: #5f5d68;
+    --lore: #5b47e0;
+    --on-lore: #ffffff;
+    --now-outline: #0f0f13;
+    --now-text: #b4501a;
+    --on-text: #f5f3ef;
+  }
+}
+* {
+  box-sizing: border-box;
+}
+html,
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font: 400 16px / 1.5 var(--font-body);
+}
+a {
+  color: var(--lore);
+}
+h1,
+h2,
+h3 {
+  font-family: var(--font-display);
+  margin: 0;
+}
+.wordmark {
+  font: 800 28px / 1 var(--font-display);
+  letter-spacing: -0.6px;
+  display: inline-flex;
+  align-items: flex-end;
+  gap: 3px;
+}
+.wordmark::after {
+  content: "";
+  width: 9px;
+  height: 9px;
+  border-radius: 5px;
+  background: var(--now);
+  margin-bottom: 4px;
+}
+.caption {
+  color: var(--faint);
+  font-size: 13px;
+}
+.site-footer {
+  margin-top: 72px;
+  padding-top: 16px;
+  border-top: 1px solid var(--line);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 16px;
+  color: var(--muted);
+  font-size: 14px;
+}
+.site-footer a {
+  color: var(--muted);
+}
+.site-footer a:hover {
+  color: var(--text);
+}
+
+.landing {
+  --landing-shadow: rgba(0, 0, 0, 0.5);
+  --landing-ahead: #4a4856;
+  background: var(--bg);
+  color: var(--text);
+  font-size: 17px;
+  line-height: 1.55;
+  overflow-x: clip;
+}
+@media (prefers-color-scheme: light) {
+  .landing {
+    --landing-shadow: rgba(15, 15, 19, 0.22);
+    --landing-ahead: #c9c5bc;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+.landing a:focus-visible,
+.landing button:focus-visible {
+  outline: 2px solid var(--lore);
+  outline-offset: 3px;
+}
+.landing-wrap {
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 28px clamp(16px, 5vw, 48px) 40px;
+}
+
+/* Top: the app's icon and wordmark, and the page's sections. */
+.landing-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px 32px;
+}
+.landing-logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--text);
+  text-decoration: none;
+}
+.landing-logo img {
+  width: 36px;
+  height: 36px;
+  border-radius: 9px;
+}
+.landing-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 28px;
+  font-size: 15px;
+  font-weight: 500;
+}
+.landing-nav a {
+  color: var(--text-2);
+  text-decoration: none;
+}
+.landing-nav a:hover {
+  color: var(--text);
+  text-decoration: underline;
+}
+
+/* The first screen: the walkers' line and the beta beside three of the app's screens. */
+.hero {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 48px;
+  padding: 72px 0 64px;
+}
+.hero-text {
+  flex: 1 1 520px;
+  min-width: 0;
+}
+.eyebrow {
+  margin: 0 0 18px;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 1.8px;
+  text-transform: uppercase;
+  color: var(--lore);
+}
+.hero-title {
+  margin: 0 0 22px;
+  font-size: clamp(48px, 7vw, 92px);
+  font-weight: 800;
+  line-height: 0.98;
+  letter-spacing: -2.5px;
+}
+.hero-word {
+  display: inline-block;
+}
+.hero-lead {
+  margin: 0 0 32px;
+  font-size: 21px;
+  line-height: 1.5;
+  max-width: 560px;
+}
+.beta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+}
+.beta-button {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-height: 64px;
+  margin: 0;
+  padding: 10px 28px;
+  border-radius: 999px;
+  text-decoration: none;
+}
+.beta-button strong {
+  font: 800 20px / 1.15 var(--font-display);
+}
+.beta-button span {
+  font-size: 13px;
+  font-weight: 500;
+}
+.beta-button.primary {
+  background: var(--text);
+  color: var(--on-text);
+}
+.beta-button.secondary {
+  border: 2px solid var(--text);
+  color: var(--text);
+}
+/* Not open yet: a dashed outline and the words "Coming soon", no link. */
+.beta-button.waiting {
+  border: 2px dashed var(--faint);
+  color: var(--text-2);
+}
+.beta-button.waiting span {
+  color: var(--muted);
+}
+.beta-steps {
+  margin: 18px 0 0;
+  font-size: 14px;
+  color: var(--muted);
+  max-width: 560px;
+}
+
+/* The phones scale with their column (cqw), so the fan always fits, down to a 320-pixel phone. */
+.phones {
+  flex: 1 1 460px;
+  min-width: 0;
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 12px 0;
+  container-type: inline-size;
+}
+.phones img {
+  display: block;
+  height: auto;
+  aspect-ratio: 500 / 1086;
+  border: 1px solid #34343f;
+  border-radius: 14% / 6.4%;
+  box-shadow: 0 30px 60px var(--landing-shadow);
+}
+.phone-fan.left {
+  margin-right: -34px;
+  transform: rotate(-6deg) translateY(28px);
+}
+.phone-fan.right {
+  margin-left: -34px;
+  transform: rotate(6deg) translateY(28px);
+}
+.phone-fan.left img,
+.phone-fan.right img {
+  width: clamp(96px, 34cqw, 220px);
+}
+.phone-fan.centre {
+  position: relative;
+  z-index: 2;
+  width: clamp(110px, 39cqw, 250px);
+  container-type: inline-size;
+}
+.phone-fan.centre img {
+  width: 100%;
+}
+.phone-float {
+  position: relative;
+}
+/* The screenshot's own sticker, covered in the screen's background (x 15–174, y 146–199 of 460 × 1000). */
+.phone-patch {
+  position: absolute;
+  left: 2%;
+  top: 14.1%;
+  width: 38.5%;
+  height: 6.6%;
+  background: #0f0f13;
+  border-radius: 4px;
+}
+.lore-sticker {
+  position: absolute;
+  left: -8cqw;
+  top: 17.35%;
+  padding: 0.45em 0.85em;
+  border-radius: 0.55em;
+  background: var(--now);
+  color: var(--on-now);
+  font: 800 clamp(9px, 4.8cqw, 13px) / 1.2 var(--font-display);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  transform: translateY(-50%) rotate(-6deg);
+  box-shadow: 0 8px 18px rgba(0, 0, 0, 0.45);
+}
+/* The arrival zone: a ripple on the ground under the phones. */
+.ripple {
+  position: absolute;
+  left: 50%;
+  top: 100%;
+  width: min(560px, 100%);
+  aspect-ratio: 5 / 1;
+  border: 2px solid var(--lore);
+  border-radius: 50%;
+  opacity: 0;
+  transform: translate(-50%, -50%) scale(0.3);
+  pointer-events: none;
+}
+
+/* Four promises in a strip. */
+.promises {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1px;
+  background: var(--line);
+  border: 1px solid var(--line);
+  border-radius: 22px;
+  overflow: hidden;
+}
+@media (min-width: 560px) {
+  .promises {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (min-width: 1000px) {
+  .promises {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+.promise {
+  background: var(--surface);
+  padding: 22px 24px;
+}
+.promise p {
+  margin: 0;
+  font-size: 15px;
+  color: var(--text-2);
+}
+.promise .promise-title {
+  margin: 0 0 4px;
+  font: 800 20px / 1.3 var(--font-display);
+  color: var(--text);
+}
+
+.landing-section {
+  padding: 96px 0 24px;
+}
+.section-title {
+  margin: 0 0 10px;
+  font-size: clamp(34px, 4vw, 52px);
+  font-weight: 800;
+  line-height: 1.05;
+  letter-spacing: -1.2px;
+}
+.section-lead {
+  margin: 0 0 36px;
+  color: var(--text-2);
+  max-width: 620px;
+}
+
+/* Walk, Listen, Hunt: each with a small moving picture of itself. */
+.ways {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 18px;
+}
+@media (min-width: 760px) {
+  .ways {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+.way {
+  background: var(--surface);
+  border-radius: 28px;
+  padding: 28px;
+}
+.way h3 {
+  margin: 18px 0 6px;
+  font-size: 26px;
+}
+.way p {
+  margin: 0;
+  color: var(--text-2);
+  font-size: 16px;
+}
+.way-icon {
+  display: block;
+  fill: none;
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.way-icon .route {
+  stroke: var(--lore);
+  stroke-dasharray: 1;
+}
+.way-icon .done {
+  fill: var(--lore);
+  stroke: none;
+}
+.way-icon .now {
+  fill: var(--surface);
+  stroke: var(--now-outline);
+}
+.way-icon .ping {
+  stroke: var(--now);
+  stroke-width: 2;
+}
+.way-icon .ahead {
+  fill: var(--surface);
+  stroke: var(--landing-ahead);
+}
+.way-icon .bar {
+  stroke-width: 4;
+}
+.way-icon .bar.played {
+  stroke: var(--lore);
+}
+.way-icon .bar.ahead {
+  fill: none;
+  stroke: var(--landing-ahead);
+}
+.way-icon .found {
+  fill: var(--lore);
+  stroke: none;
+}
+.way-icon .tick {
+  stroke: var(--on-lore);
+  stroke-dasharray: 1;
+}
+.way-icon .current {
+  stroke: var(--now-outline);
+}
+.way-icon .current-number {
+  fill: var(--now-text);
+  stroke: none;
+  font: 800 16px var(--font-display);
+}
+.way-icon .next {
+  fill: var(--surface-2);
+  stroke: none;
+}
+.way-icon .next-mark {
+  fill: var(--faint);
+  stroke: none;
+  font: 600 15px var(--font-body);
+}
+.way-icon .ping,
+.way-icon .bar,
+.way-icon .beat {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+/* The Berlin tours: the kind in words on every card, so hunts never rest on their colour. */
+.tours-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 12px 32px;
+  margin-bottom: 28px;
+}
+.tours-head .section-title {
+  margin: 0;
+}
+.tours-note {
+  margin: 0;
+  color: var(--muted);
+  font-size: 15px;
+}
+.tour-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 16px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+@media (min-width: 560px) {
+  .tour-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (min-width: 900px) {
+  .tour-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+.tour-card {
+  background: var(--surface);
+  border-radius: 22px;
+  padding: 22px 22px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.tour-tag {
+  align-self: flex-start;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: var(--surface-2);
+  color: var(--text-2);
+  font-size: 12px;
+  font-weight: 600;
+}
+.tour-tag.hunt {
+  background: var(--lore);
+  color: var(--on-lore);
+}
+.tour-card h3 {
+  margin: 6px 0 0;
+  font-size: 22px;
+  line-height: 1.15;
+}
+.tour-sub {
+  margin: 0;
+  color: var(--text-2);
+  font-size: 15px;
+}
+.tour-meta {
+  margin: 0;
+  color: var(--muted);
+  font-size: 14px;
+}
+.tours-more {
+  margin: 18px 0 0;
+  color: var(--text-2);
+  font-size: 15px;
+}
+
+/* For creators: the words beside the sign-in. */
+.make-panel {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 40px;
+  background: var(--surface);
+  border-radius: 28px;
+  padding: clamp(24px, 4vw, 48px);
+}
+.make-text {
+  flex: 1 1 420px;
+  min-width: 0;
+}
+.make-text .section-title {
+  margin-bottom: 16px;
+}
+.make-text p {
+  margin: 0 0 12px;
+  color: var(--text-2);
+}
+.make-cta {
+  flex: 1 1 340px;
+  min-width: 0;
+  align-self: center;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
+}
+.make-cta .caption {
+  margin: 0;
+  max-width: 420px;
+}
+
+/* Motion, only for people who haven't asked their device for less: without it the page is still,
+   every element where its intro would have left it. */
+@media (prefers-reduced-motion: no-preference) {
+  a.beta-button {
+    transition:
+      transform 0.2s ease,
+      box-shadow 0.2s ease;
+  }
+  a.beta-button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 12px 28px var(--landing-shadow);
+  }
+  a.beta-button:active {
+    transform: translateY(0) scale(0.98);
+  }
+  .hero-word,
+  .eyebrow,
+  .hero-lead,
+  .beta,
+  .beta-steps {
+    animation: landing-rise 0.7s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  }
+  .eyebrow {
+    animation-delay: 0.2s;
+  }
+  .hero-lead {
+    animation-delay: 0.3s;
+  }
+  .beta {
+    animation-delay: 0.4s;
+  }
+  .beta-steps {
+    animation-delay: 0.5s;
+  }
+  .phone-fan.left {
+    animation: landing-fan-left 1s cubic-bezier(0.2, 0.9, 0.3, 1.1) 0.2s both;
+  }
+  .phone-fan.right {
+    animation: landing-fan-right 1s cubic-bezier(0.2, 0.9, 0.3, 1.1) 0.2s both;
+  }
+  .phone-fan.centre {
+    animation: landing-lift 0.8s cubic-bezier(0.2, 0.8, 0.2, 1) 0.1s both;
+  }
+  .phone-float {
+    animation: landing-float 6s ease-in-out 1.3s infinite;
+  }
+  .phone-fan.left .phone-float {
+    animation-delay: 1.7s;
+    animation-duration: 7s;
+  }
+  .phone-fan.right .phone-float {
+    animation-delay: 2.1s;
+    animation-duration: 6.5s;
+  }
+  .ripple {
+    animation: landing-ripple 4s ease-out 0.7s infinite;
+  }
+  .ripple + .ripple {
+    animation-delay: 2.7s;
+  }
+  .lore-sticker {
+    animation: landing-sticker 0.6s cubic-bezier(0.3, 1.4, 0.5, 1) 1.25s both;
+  }
+  .way-icon .route {
+    animation: landing-draw 5s ease-in-out infinite;
+  }
+  .way-icon .ping {
+    animation: landing-ping 1.8s ease-out infinite;
+  }
+  .way-icon .bar {
+    animation: landing-bar 0.9s ease-in-out infinite alternate;
+  }
+  .way-icon .tick {
+    animation: landing-tick 4s ease-out infinite;
+  }
+  .way-icon .beat {
+    animation: landing-beat 1.4s ease-in-out infinite;
+  }
+}
+@keyframes landing-rise {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes landing-fan-left {
+  from {
+    opacity: 0;
+    transform: translateX(70%) rotate(0deg) translateY(40px);
+  }
+  to {
+    opacity: 1;
+    transform: rotate(-6deg) translateY(28px);
+  }
+}
+@keyframes landing-fan-right {
+  from {
+    opacity: 0;
+    transform: translateX(-70%) rotate(0deg) translateY(40px);
+  }
+  to {
+    opacity: 1;
+    transform: rotate(6deg) translateY(28px);
+  }
+}
+@keyframes landing-lift {
+  from {
+    opacity: 0;
+    transform: translateY(40px) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes landing-float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+@keyframes landing-ripple {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(0.3);
+  }
+  15% {
+    opacity: 0.7;
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(1);
+  }
+}
+@keyframes landing-sticker {
+  0% {
+    opacity: 0;
+    transform: translateY(-50%) translate(-24px, -70px) rotate(-22deg) scale(1.9);
+  }
+  60% {
+    opacity: 1;
+    transform: translateY(-50%) rotate(-3deg) scale(0.92);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(-50%) rotate(-6deg) scale(1);
+  }
+}
+@keyframes landing-draw {
+  0% {
+    stroke-dashoffset: 1;
+    opacity: 1;
+  }
+  35% {
+    stroke-dashoffset: 0;
+  }
+  88% {
+    stroke-dashoffset: 0;
+    opacity: 1;
+  }
+  100% {
+    stroke-dashoffset: 0;
+    opacity: 0;
+  }
+}
+@keyframes landing-ping {
+  0% {
+    opacity: 0.9;
+    transform: scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(2.6);
+  }
+}
+@keyframes landing-bar {
+  from {
+    transform: scaleY(0.35);
+  }
+  to {
+    transform: scaleY(1);
+  }
+}
+@keyframes landing-tick {
+  0%,
+  10% {
+    stroke-dashoffset: 1;
+  }
+  30%,
+  100% {
+    stroke-dashoffset: 0;
+  }
+}
+@keyframes landing-beat {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.08);
+  }
+}

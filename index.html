@@ -3,69 +3,161 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>CityLore</title>
+<title>CityLore: city walks with stories, and treasure hunts</title>
 <meta name="description" content="City walks with stories, and treasure hunts. Real places, checked facts. No ads, nothing tracked, works offline, and it tells you how much an AI wrote.">
+<meta name="color-scheme" content="dark light">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<style>
-  :root { color-scheme: dark; }
-  * { box-sizing: border-box; }
-  body {
-    margin: 0; min-height: 100vh; display: flex; flex-direction: column; justify-content: space-between;
-    background: #0F0F13; color: #F5F3EF;
-    font: 18px/1.55 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-    padding: 48px 24px 32px;
-  }
-  main { max-width: 640px; margin: 0 auto; width: 100%; }
-  .mark { font-weight: 800; font-size: 28px; letter-spacing: -0.5px; margin: 0 0 48px; }
-  .dot { display: inline-block; width: 9px; height: 9px; border-radius: 50%; background: #FF8A3D; margin-left: 4px; }
-  h1 { font-size: clamp(36px, 8vw, 56px); line-height: 1.02; letter-spacing: -1.5px; margin: 0 0 24px; }
-  h2 { font-size: 22px; line-height: 1.2; letter-spacing: -0.3px; margin: 0 0 8px; color: #F5F3EF; }
-  p { color: #D9D7E0; margin: 0 0 16px; }
-  .lead { font-size: 21px; color: #F5F3EF; }
-  .soon { color: #9D8CFF; font-weight: 600; }
-  section { border-top: 1px solid #2A2A33; padding-top: 24px; margin-top: 32px; }
-  section p:last-child { margin-bottom: 0; }
-  footer { max-width: 640px; margin: 48px auto 0; width: 100%; font-size: 14px; color: #A9A7B3; }
-  a { color: #C9C0FF; }
-  a:hover { color: #FFFFFF; }
-</style>
+<link rel="preload" href="/fonts/bricolage-grotesque-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/home.css">
 </head>
 <body>
-<main>
-  <p class="mark">citylore<span class="dot" aria-hidden="true"></span></p>
-  <h1>What’s the lore around here?</h1>
-  <p class="lead">Real places, checked facts. No ads, nothing tracked, works offline, and it tells you how much an AI wrote.</p>
-  <p>City walks with stories. Find a tour near you, listen while you walk, or follow a treasure hunt from riddle to riddle. Your exact position stays on your phone.</p>
-  <p class="soon">Coming soon to iPhone and Android.</p>
+<div class="landing">
+<div class="landing-wrap">
+  <header class="landing-top">
+    <a href="#top" class="landing-logo"><img src="/favicon.svg" alt="" width="36" height="36"><span class="wordmark">citylore</span></a>
+    <nav aria-label="Main" class="landing-nav">
+      <a href="#tours">Tours in Berlin</a>
+      <a href="#ways">Treasure hunts</a>
+      <a href="#make">Make a tour</a>
+      <a href="/ai/">How we use AI</a>
+    </nav>
+  </header>
 
-  <section aria-labelledby="hunts">
-    <h2 id="hunts">For birthdays and classes</h2>
-    <p>A free, private treasure hunt for your child’s birthday or your class, in your own streets.</p>
-    <p>Only the people you invite can open it. Each riddle leads to the next place, the phone checks when you’ve found it, and there are hints when someone’s stuck.</p>
-  </section>
+  <main>
+    <section id="top" class="hero">
+      <div class="hero-text">
+        <p class="eyebrow">Beta · Berlin</p>
+        <h1 class="hero-title"><span class="hero-word">What’s</span> <span class="hero-word" style="animation-delay: 70ms">the</span> <span class="hero-word" style="animation-delay: 140ms">lore</span> <span class="hero-word" style="animation-delay: 210ms">around</span> <span class="hero-word" style="animation-delay: 280ms">here?</span></h1>
+        <p class="hero-lead">City walks with stories, and treasure hunts. Real places, checked facts. No ads, nothing tracked, works offline.</p>
+        <div class="beta">
+          <a class="beta-button primary" href="https://testflight.apple.com/join/vRk5GGMC"><strong>Get the iOS beta</strong><span>Free, through Apple’s TestFlight</span></a>
+          <!-- Android (DECISIONS 110): once Google has approved open testing, replace the paragraph below with
+          <a class="beta-button secondary" href="https://play.google.com/apps/testing/app.citylore"><strong>Get the Android beta</strong><span>Free, through Google Play</span></a>
+          and add the Android steps to the line under the buttons. -->
+          <p class="beta-button waiting"><strong>Android beta</strong><span>Coming soon, through Google Play</span></p>
+        </div>
+        <!-- With Android open: "… then open the link. Android: open the link, tap “Become a tester”, then install from Google Play." -->
+        <p class="beta-steps">iOS: install Apple’s TestFlight app, then open the link.</p>
+      </div>
 
-  <section aria-labelledby="make">
-    <h2 id="make">For people who know their city</h2>
-    <p>Draft a tour in a minute. See every claim the sources don’t back. Check it, publish it under your name, and keep it.</p>
-    <p>Or pick the places and write every word yourself. <a href="https://app.citylore.app/">Make a tour</a></p>
-  </section>
+      <!-- Three of the app's screens, fanned out; LORE UNLOCKED lands on the stop as it does on a walk. -->
+      <div class="phones" aria-hidden="true">
+        <span class="ripple"></span><span class="ripple"></span>
+        <div class="phone-fan left"><div class="phone-float"><img src="/images/discover.webp" alt="" width="500" height="1086"></div></div>
+        <div class="phone-fan centre">
+          <div class="phone-float">
+            <img src="/images/stop.webp" alt="" width="500" height="1086">
+            <!-- Covers the sticker in the screenshot, so the one that lands is the only one. -->
+            <span class="phone-patch"></span>
+            <span class="lore-sticker">Lore unlocked</span>
+          </div>
+        </div>
+        <div class="phone-fan right"><div class="phone-float"><img src="/images/hunt.webp" alt="" width="500" height="1086"></div></div>
+      </div>
+    </section>
 
-  <section aria-labelledby="keep">
-    <h2 id="keep">Yours to keep</h2>
-    <p>Your tours live in your own account, so they can’t disappear. They stay private until you share or publish them. Once public, any app on the same open network can show them.</p>
-    <p>When an AI helped, the tour says so, and <a href="/ai/">anyone can check it</a>.</p>
-  </section>
-</main>
-<footer>
-  <a href="https://www.birdsongapps.com/">Birdsong Apps GmbH</a> ·
-  <a href="https://www.birdsongapps.com/legal-notice/">Legal notice</a> ·
-  <a href="/privacy/">Privacy</a> ·
-  <a href="/ai/">AI</a> ·
-  <a href="/rules/">Content rules</a> ·
-  <a href="/sources/">Sources</a> ·
-  <a href="mailto:hi@citylore.app">hi@citylore.app</a>
-</footer>
+    <section aria-label="What CityLore promises" class="promises">
+      <div class="promise"><p class="promise-title">Works offline</p><p>Download a tour, walk it without signal.</p></div>
+      <div class="promise"><p class="promise-title">Nothing tracked</p><p>No ads, no analytics. Your exact position stays on your phone.</p></div>
+      <div class="promise"><p class="promise-title">Checked facts</p><p>Every stop lists its sources, with “Report an error”.</p></div>
+      <div class="promise"><p class="promise-title">Honest about AI</p><p>Each tour says how much an AI wrote, and <a href="/ai/">anyone can check it</a>.</p></div>
+    </section>
+
+    <section id="ways" class="landing-section">
+      <h2 class="section-title">Three ways to walk a tour</h2>
+      <p class="section-lead">The same tour, played the way you like. The app sees when you arrive, so you can keep your phone in your pocket.</p>
+      <div class="ways">
+        <div class="way">
+          <svg aria-hidden="true" width="120" height="44" viewBox="0 0 120 44" overflow="visible" class="way-icon">
+            <path class="route" pathLength="1" d="M8 34 L40 12 L72 30 L110 10"></path>
+            <circle class="ping" cx="72" cy="30" r="6"></circle>
+            <circle class="done" cx="8" cy="34" r="6"></circle>
+            <circle class="done" cx="40" cy="12" r="6"></circle>
+            <circle class="now" cx="72" cy="30" r="6"></circle>
+            <circle class="ahead" cx="110" cy="10" r="6"></circle>
+          </svg>
+          <h3>Walk</h3>
+          <p>Follow the stops on the map and read each place’s story when you get there.</p>
+        </div>
+        <div class="way">
+          <svg aria-hidden="true" width="120" height="44" viewBox="0 0 120 44" class="way-icon">
+            <path class="bar played" d="M6 18V26"></path>
+            <path class="bar played" d="M16 12V32" style="animation-delay: -0.13s"></path>
+            <path class="bar played" d="M26 6V38" style="animation-delay: -0.26s"></path>
+            <path class="bar played" d="M36 14V30" style="animation-delay: -0.39s"></path>
+            <path class="bar played" d="M46 10V34" style="animation-delay: -0.52s"></path>
+            <path class="bar played" d="M56 16V28" style="animation-delay: -0.65s"></path>
+            <path class="bar ahead" d="M66 18V26" style="animation-delay: -0.78s"></path>
+            <path class="bar ahead" d="M76 14V30" style="animation-delay: -0.91s"></path>
+            <path class="bar ahead" d="M86 20V24" style="animation-delay: -1.04s"></path>
+            <path class="bar ahead" d="M96 16V28" style="animation-delay: -1.17s"></path>
+            <path class="bar ahead" d="M106 19V25" style="animation-delay: -1.3s"></path>
+          </svg>
+          <h3>Listen</h3>
+          <p>Stories play as you arrive, and narration tells you what’s on the way to the next stop.</p>
+        </div>
+        <div class="way">
+          <svg aria-hidden="true" width="150" height="44" viewBox="0 0 150 44" overflow="visible" class="way-icon">
+            <rect class="found" x="2" y="6" width="40" height="32" rx="9"></rect>
+            <path class="tick" pathLength="1" d="M14 22l5 5 10-10"></path>
+            <g class="beat">
+              <rect class="current" x="54" y="6" width="40" height="32" rx="9"></rect>
+              <text class="current-number" x="74" y="28" text-anchor="middle">2</text>
+            </g>
+            <rect class="next" x="106" y="6" width="40" height="32" rx="9"></rect>
+            <text class="next-mark" x="126" y="28" text-anchor="middle">?</text>
+          </svg>
+          <h3>Hunt</h3>
+          <p>Each riddle leads to the next place. The phone checks when you’ve found it, with hints when you’re stuck.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Six of the ten house tours Berlin launches with (DECISIONS 107), as their records said on 15 December 2026. -->
+    <section id="tours" class="landing-section">
+      <div class="tours-head">
+        <h2 class="section-title">Ten walks in Berlin to start</h2>
+        <p class="tours-note">More cities as people make them.</p>
+      </div>
+      <ul class="tour-grid">
+        <li class="tour-card"><span class="tour-tag">History buff</span><h3>Gate, Grandeur and Ruin</h3><p class="tour-sub">Berlin’s Power Centre</p><p class="tour-meta">1 h 26 min · 3.7 km · 9 stops</p></li>
+        <li class="tour-card"><span class="tour-tag hunt">Treasure hunt · Family-friendly</span><h3>Treasure Hunt on Museum Island</h3><p class="tour-meta">55 min · 1.4 km · 6 clues</p></li>
+        <li class="tour-card"><span class="tour-tag">Nature documentary</span><h3>Wild Tiergarten</h3><p class="tour-sub">Watching the Old Hunting Ground</p><p class="tour-meta">1 h 20 min · 1.9 km · 8 stops</p></li>
+        <li class="tour-card"><span class="tour-tag">History buff</span><h3>Bernauer Straße</h3><p class="tour-sub">Life and Death on the Border</p><p class="tour-meta">1 h 2 min · 1.3 km · 7 stops</p></li>
+        <li class="tour-card"><span class="tour-tag hunt">Treasure hunt · Adventure &amp; exploration</span><h3>Expedition Alt-Berlin</h3><p class="tour-sub">Dragons, Walls and Towers</p><p class="tour-meta">46 min · 1.2 km · 5 clues</p></li>
+        <li class="tour-card"><span class="tour-tag">Edgy &amp; unconventional</span><h3>Kotti Unfiltered</h3><p class="tour-sub">Punks, Protest and Pounding Bass</p><p class="tour-meta">1 h 8 min · 2.4 km · 9 stops</p></li>
+      </ul>
+      <p class="tours-more">Also: Charlottenburg: Prussia’s Royal Summer Seat · Kollwitzkiez Neighbourhood Loop · Rainbow Schöneberg: Cabaret, Courage, Comeback · Wall to Dance Floor: Berlin’s Rebellious Riverside</p>
+    </section>
+
+    <section id="make" class="landing-section make">
+      <div class="make-panel">
+        <div class="make-text">
+          <h2 class="section-title">Make a tour of your city</h2>
+          <p>Draft a tour in a minute. See every claim the sources don’t back. Check it, publish it under your name, and keep it. Or pick the places and write every word yourself.</p>
+          <p>Planning a birthday or a class trip? Make a free, private treasure hunt in your own streets. Only the people you invite can open it.</p>
+          <p>Your tours live in your own account, so they can’t disappear. They stay private until you share or publish them.</p>
+        </div>
+        <div class="make-cta">
+          <a class="beta-button primary" href="https://app.citylore.app/"><strong>Make a tour</strong><span>In your browser, at app.citylore.app</span></a>
+          <p class="caption">Sign in there with any Bluesky or ATProto account, also mu and eurosky.social, or create a free one.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <a href="https://www.birdsongapps.com/">CityLore by Birdsong Apps GmbH</a>
+    <a href="https://www.birdsongapps.com/legal-notice/">Legal notice</a>
+    <a href="/privacy/">Privacy</a>
+    <a href="/ai/">AI</a>
+    <a href="/rules/">Content rules</a>
+    <a href="/sources/">Sources</a>
+    <a href="mailto:hi@citylore.app">hi@citylore.app</a>
+  </footer>
+</div>
+</div>
 </body>
 </html>
